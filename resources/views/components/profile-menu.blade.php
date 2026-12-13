@@ -10,6 +10,7 @@
             </svg>
         </summary>
         <div class="profile-menu__dropdown">
+            <a href="{{ route('profile.show') }}">Профиль / OAuth2</a>
             <a href="{{ route('feed.index') }}">Лента друзей</a>
             <a href="{{ route('users.index') }}">Пользователи</a>
             <form method="POST" action="{{ route('logout') }}">

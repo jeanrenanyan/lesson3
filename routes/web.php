@@ -4,6 +4,7 @@ use App\Http\Controllers\CastleController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\FeedController;
 use App\Http\Controllers\FriendshipController;
+use App\Http\Controllers\ProfileTokenController;
 
 use Illuminate\Support\Facades\Route;
 
@@ -26,6 +27,11 @@ Route::get('/users/{user:username}/castles', [CastleController::class, 'userInde
     ->name('users.castles');
 
 Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileTokenController::class, 'show'])->name('profile.show');
+    Route::post('/profile/tokens', [ProfileTokenController::class, 'store'])->name('profile.tokens.store');
+    Route::delete('/profile/tokens/{tokenId}', [ProfileTokenController::class, 'destroy'])
+        ->name('profile.tokens.destroy');
+
     Route::get('/feed', [FeedController::class, 'index'])->name('feed.index');
     Route::post('/users/{user:username}/friends', [FriendshipController::class, 'store'])
         ->name('friends.store');
